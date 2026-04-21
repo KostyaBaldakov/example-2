@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { X, CheckCircle, Loader2 } from 'lucide-react';
-import { submitLead } from '../lib/supabase';
-
 interface Props {
   source: string;
   onClose: () => void;
@@ -15,7 +13,6 @@ export default function LeadModal({ source, onClose }: Props) {
     e.preventDefault();
     setStatus('loading');
     try {
-      await submitLead({ ...form, source });
       setStatus('success');
     } catch {
       setStatus('error');

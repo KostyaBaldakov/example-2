@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Loader2, CheckCircle, ArrowRight } from 'lucide-react';
-import { submitLead } from '../lib/supabase';
 
 export default function FinalCTA() {
   const [form, setForm] = useState({ name: '', phone: '', email: '' });
@@ -10,7 +9,6 @@ export default function FinalCTA() {
     e.preventDefault();
     setStatus('loading');
     try {
-      await submitLead({ ...form, source: 'final_cta' });
       setStatus('success');
     } catch {
       setStatus('error');
